@@ -44,19 +44,6 @@
   color: var(--cor-texto);
 }
 
-.progresso-barra {
-  height: 4px;
-  margin-top: 8px;
-  background: var(--cor-areia);
-}
-
-.progresso-barra span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--cor-destaque);
-  transition: width 0.8s ease;
-}
 
 .hero-modelo {
   position: relative;

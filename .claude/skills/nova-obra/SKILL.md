@@ -167,5 +167,4 @@ pedida pelo sistema.
 Fazer `git push` publica no site em ~1 minuto. Mostre ao usuário o título, a miniatura, as medidas, o
 resumo escrito e a frente escolhida, e pergunte se pode publicar. Depois do push, confira que o
 GitHub Pages terminou (`gh api repos/Lucas-Balduino/Acervo-CAL/pages/builds/latest`) e dê o link
-`https://lucas-balduino.github.io/Acervo-CAL/obra/<id>.html`. Mencione quantas obras faltam para a
-meta de 20.
+`https://lucas-balduino.github.io/Acervo-CAL/obra/<id>.html`. Diga quantas obras o site tem agora.

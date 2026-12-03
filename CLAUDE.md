@@ -10,7 +10,9 @@ mantenedor do repositório: Lucas Balduino (Design – Programação Visual, Lab
 Equipe: também Luara Piccinin (bolsista) e Vinicius Deleon (voluntário).
 Vigência: 15/05/2026 a 31/12/2026.
 
-- **Meta:** escanear 20 obras da Casa da Cultura da América Latina (CAL) e publicá-las em 3D.
+- **Meta:** escanear de 10 a 20 obras da Casa da Cultura da América Latina (CAL) e publicá-las em 3D. O projeto
+  fecha com as 10 que estão no site (decisão do Lucas, 03/12/2026): a Boneca, de fotogrametria, depende do
+  museólogo (de férias) para ter o número de registro. O site não mostra mais "10 de 20": só quantas obras há.
 - **Entregas do site até dez/2026** (decididas em 01/11/2026):
   1. visualizador 3D (pronto);
   2. galeria em grade com busca e filtros (aprovada pelo professor, no ar desde 04/11/2026);
