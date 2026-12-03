@@ -291,9 +291,9 @@
     "dataProducao": "",
     "dimensoesFicha": "",
     "dimensoes": {
-      "largura": 13.6,
-      "altura": 11,
-      "profundidade": 10.7
+      "largura": 8.6,
+      "altura": 7,
+      "profundidade": 6.8
     },
     "modelo": "models/cal-0649/modelo.glb",
     "museu": "models/cal-0649/museu.glb",
