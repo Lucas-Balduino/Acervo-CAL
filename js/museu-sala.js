@@ -895,15 +895,10 @@ function montarTextosDeParede(cena, plano, quantidade, colecoes) {
     const larguraNumero = ctx.measureText(`${quantidade}`).width;
     ctx.font = '400 44px "Roboto", sans-serif';
     ctx.fillStyle = CORES.textoSuave;
-    ctx.fillText("de 20 obras digitalizadas", 80 + larguraNumero, 235);
-    ctx.fillStyle = "#d6c7b0";
-    ctx.fillRect(60, 275, w - 120, 10);
-    ctx.fillStyle = CORES.destaque;
-    ctx.fillRect(60, 275, ((w - 120) * Math.min(quantidade, 20)) / 20, 10);
-    ctx.fillStyle = CORES.textoSuave;
+    ctx.fillText("obras digitalizadas", 80 + larguraNumero, 235);
     ctx.font = '400 32px "Roboto", sans-serif';
     const texto = "Laboratório Protip, Instituto de Artes da UnB, com a Casa da Cultura da América Latina.";
-    quebrarLinhas(ctx, texto, w - 120).forEach((linha, i) => ctx.fillText(linha, 60, 360 + i * 46));
+    quebrarLinhas(ctx, texto, w - 120).forEach((linha, i) => ctx.fillText(linha, 60, 320 + i * 46));
   });
 }
 

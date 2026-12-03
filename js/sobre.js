@@ -8,7 +8,7 @@
   Sem WebGL (ou se o 3D falhar), a página continua legível: as etapas viram uma lista comum.
 */
 
-import { carregarObras, META_DE_OBRAS } from "./data.js";
+import { carregarObras } from "./data.js";
 import { ligarVisor } from "./fotos.js";
 
 const historia = document.getElementById("historia");
@@ -222,7 +222,6 @@ function prepararFotogrametria() {
 /* ---------- Outros ---------- */
 
 async function contarObras() {
-  document.getElementById("meta-obras").textContent = META_DE_OBRAS;
   try {
     const obras = await carregarObras();
     document.getElementById("contagem-obras").textContent = obras.length;

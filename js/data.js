@@ -4,9 +4,6 @@
   estiver inválido, devolve vazio ([] ou {}).
 */
 
-/** Meta do projeto PJ772-2026: quantas obras serão digitalizadas. */
-export const META_DE_OBRAS = 20;
-
 /**
  * @typedef {object} Obra
  * @property {string} id            pasta em models/ (ex.: "cal-0607")

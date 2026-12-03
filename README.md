@@ -26,7 +26,7 @@ as miniaturas geradas por `ferramentas/posters.html`.
 
 | Página | O que é |
 |---|---|
-| `index.html` | Início: obra em destaque girando, progresso da meta de 20 obras, obras recentes e o projeto |
+| `index.html` | Início: obra em destaque girando, quantas obras já estão no site, obras recentes e o projeto |
 | `obras.html` | Grade de obras com busca, filtros e ordenação (o estado fica no endereço) |
 | `obra.html?id=cal-0607` | Uma obra: visualizador 3D, cubo de vistas, ficha e obra anterior/próxima |
 | `museu.html` | Museu virtual: sala 3D inspirada nas salas da CAL, obras para examinar de perto, percurso de obra em obra |
