@@ -234,7 +234,7 @@ peça em pé (da rotação "crua", sem a do nó, para a final).
   base e a parte de baixo das laterais.
 - O texto segue a metodologia do Lucas (seções 4 e 5), sem os trechos ainda marcados [CONFIRMAR] (modo NIR,
   resoluções etc.). A etapa 7 compara a moringa (≈ 22 MB ao sair do Blender → ≈ 1,6 MB no site, 13 vezes
-  menos) e diz, numa nota, a faixa atual das obras (1,4 a 3,8 MB); ao entrar obra maior ou menor, conferir a nota.
+  menos) e diz, numa nota, a faixa atual das obras (0,6 a 3,8 MB); ao entrar obra maior ou menor, conferir a nota.
 - O scanner da etapa 2 é um desenho do Creality CR-Scan Raptor em tamanho real (215 × 74 × 50 mm, preto, em pé,
   duas câmeras com anéis de LEDs), feito com formas do three.js em `montarScanner` — sem modelo baixado.
 - `img/processo/` tem 5 fotos da equipe (enviadas pelo Lucas em 04/11/2026), da fase de testes com o scanner

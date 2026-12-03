@@ -275,5 +275,53 @@
     "museu": "models/cal-0630/museu.glb",
     "poster": "models/cal-0630/poster.webp",
     "frente": 90
+  },
+  {
+    "id": "cal-0649",
+    "registro": "CAL.0649",
+    "titulo": "Jarro Greda - Motivo \"Diaguita\"",
+    "autoria": "",
+    "resumo": "Jarro de argila do Chile, com motivo diaguita. Pertence à coleção inicial da CAL.",
+    "procedencia": "",
+    "colecao": "Inicial",
+    "formaAquisicao": "",
+    "anoAquisicao": "",
+    "materialTecnica": "Argila",
+    "localProducao": "Chile",
+    "dataProducao": "",
+    "dimensoesFicha": "",
+    "dimensoes": {
+      "largura": 13.6,
+      "altura": 11,
+      "profundidade": 10.7
+    },
+    "modelo": "models/cal-0649/modelo.glb",
+    "museu": "models/cal-0649/museu.glb",
+    "poster": "models/cal-0649/poster.webp",
+    "frente": 0
+  },
+  {
+    "id": "cal-0772",
+    "registro": "CAL.0772",
+    "titulo": "Almofariz com pilão",
+    "autoria": "",
+    "resumo": "Almofariz com pilão de pedra, de uso doméstico, do México. Pertence à coleção inicial da CAL.",
+    "procedencia": "",
+    "colecao": "Inicial",
+    "formaAquisicao": "",
+    "anoAquisicao": "",
+    "materialTecnica": "Pedra",
+    "localProducao": "México",
+    "dataProducao": "",
+    "dimensoesFicha": "",
+    "dimensoes": {
+      "largura": 27.8,
+      "altura": 15,
+      "profundidade": 29.8
+    },
+    "modelo": "models/cal-0772/modelo.glb",
+    "museu": "models/cal-0772/museu.glb",
+    "poster": "models/cal-0772/poster.webp",
+    "frente": 270
   }
 ]
