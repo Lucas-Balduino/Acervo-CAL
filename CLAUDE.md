@@ -345,8 +345,7 @@ como ideia para uma cópia de preservação depois.
   não foi guardado, então os downloads usam o `.blend` do site (~200 mil faces), que está no laptop do laboratório.
 - **Plano combinado (07/11/2026):** o Lucas exporta sem simplificar as 3 obras do Raptor (0504, 0808, Sapo;
   estimativa pelas capturas: ~3–4, ~7 e ~2–3 milhões de faces) e eu avalio; com as 3 na branch, o professor
-  avalia. Aprovado, entram as do ExScan (qualidade única). O processo da fotogrametria (Luara) será definido
-  quando as obras chegarem.
+  avalia. Aprovado, entram as do ExScan (qualidade única). As de fotogrametria entraram depois (ver abaixo).
 - **Malhas detalhadas (08/11/2026):** `D:/ObrasCAL/<pasta>/DetalhadoCAL.<n>.blend`, exportadas pelo Lucas sem
   simplificar: 0504 com 2,2 milhões de faces, Sapo 2,1 milhões e 0808 7,1 milhões (zips de 40 a 190 MB). A textura
   sai na mesma resolução das do site (2048 px; 4096 na 0808). As três estão nos rascunhos `modelos-cal-0504`,
@@ -365,8 +364,16 @@ como ideia para uma cópia de preservação depois.
   trazidos do laptop. O Lucas tirou o metálico e a transparência (Transmission) só nesses arquivos: no site elas
   continuam como estão, e nos downloads a cor do site vai para a textura. Qualidade única: 199 a 245 mil faces, zips de
   7 a 11 MB, nos rascunhos `modelos-cal-0607`, `modelos-cal-0631` e `modelos-cal-0803`. A textura da 0607 estava
-  em `Original/`; foi copiada para o lado do `.blend`. A 0803 tem textura de só 1024 px. As obras de
-  fotogrametria (Luara) ainda estão em tratamento de malha e textura.
+  em `Original/`; foi copiada para o lado do `.blend`. A 0803 tem textura de só 1024 px.
+- **Obras de fotogrametria (03/12/2026):** `D:/ObrasCAL/<pasta>/Ajustado/CAL.<n>-ajustado.blend` (0624, 0630,
+  0649, 0772), os mesmos `.blend` que deram o modelo do site (altura real, furinhos fechados, lado escuro
+  clareado). Qualidade única: o KIRI não guarda um escaneamento mais detalhado, e o `.obj` original (~500 mil
+  faces) não tem a altura nem a textura corrigidas. 24 mil (Jarro) a 200 mil faces, textura de 2048 a 4096 px,
+  zips de 0,6 a 9 MB, cor 0% diferente da do site, nos rascunhos `modelos-cal-0624`, `-0630`, `-0649` e `-0772`.
+  Esses `.blend` só abrem no **Blender 5.3** (o 4.3 de Program Files dá "incomplete header"), que está em
+  `C:/Users/Lucas/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Blender/blender.exe`; `downloads.mjs`
+  procura ali primeiro. No 5.3, a textura embutida no `.blend` continua embutida depois de salva e o OBJ saía
+  sem ela: `preparar_imagens` agora troca, nos materiais, pela cópia salva.
 
 ## Integração com o Tainacan
 

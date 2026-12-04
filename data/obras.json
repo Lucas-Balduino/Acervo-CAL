@@ -250,7 +250,17 @@
     "modelo": "models/cal-0624/modelo.glb",
     "museu": "models/cal-0624/museu.glb",
     "poster": "models/cal-0624/poster.webp",
-    "frente": 90
+    "frente": 90,
+    "downloads": {
+      "endereco": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/download/modelos-cal-0624/",
+      "pagina": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/tag/modelos-cal-0624",
+      "unica": {
+        "faces": 200000,
+        "glb": 8204910,
+        "obj": 9029691,
+        "stl": 5074534
+      }
+    }
   },
   {
     "id": "cal-0630",
@@ -274,7 +284,17 @@
     "modelo": "models/cal-0630/modelo.glb",
     "museu": "models/cal-0630/museu.glb",
     "poster": "models/cal-0630/poster.webp",
-    "frente": 90
+    "frente": 90,
+    "downloads": {
+      "endereco": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/download/modelos-cal-0630/",
+      "pagina": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/tag/modelos-cal-0630",
+      "unica": {
+        "faces": 200000,
+        "glb": 7619036,
+        "obj": 8463141,
+        "stl": 4856648
+      }
+    }
   },
   {
     "id": "cal-0649",
@@ -298,7 +318,17 @@
     "modelo": "models/cal-0649/modelo.glb",
     "museu": "models/cal-0649/museu.glb",
     "poster": "models/cal-0649/poster.webp",
-    "frente": 0
+    "frente": 0,
+    "downloads": {
+      "endereco": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/download/modelos-cal-0649/",
+      "pagina": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/tag/modelos-cal-0649",
+      "unica": {
+        "faces": 24436,
+        "glb": 967866,
+        "obj": 1125095,
+        "stl": 600522
+      }
+    }
   },
   {
     "id": "cal-0772",
@@ -322,6 +352,16 @@
     "modelo": "models/cal-0772/modelo.glb",
     "museu": "models/cal-0772/museu.glb",
     "poster": "models/cal-0772/poster.webp",
-    "frente": 270
+    "frente": 270,
+    "downloads": {
+      "endereco": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/download/modelos-cal-0772/",
+      "pagina": "https://github.com/Lucas-Balduino/Acervo-CAL/releases/tag/modelos-cal-0772",
+      "unica": {
+        "faces": 99712,
+        "glb": 5221217,
+        "obj": 5965019,
+        "stl": 2541797
+      }
+    }
   }
 ]

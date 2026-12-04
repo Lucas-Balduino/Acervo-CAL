@@ -62,8 +62,10 @@ def caixa(malhas):
 
 
 def selecionar(malhas):
+    # No Blender 5, objetos recém-apagados (os do modelo do site) ainda aparecem como None na lista.
     for o in bpy.context.view_layer.objects:
-        o.select_set(False)
+        if o is not None:
+            o.select_set(False)
     for o in malhas:
         o.select_set(True)
     bpy.context.view_layer.objects.active = malhas[0]
@@ -90,7 +92,22 @@ def preparar_imagens(malhas, pasta):
             nome = bpy.path.clean_name(img.name) + (".jpg" if img.file_format == "JPEG" else ".png")
             img.filepath_raw = os.path.join(pasta, nome)
             img.save()
+            # No Blender 5, a imagem continua embutida depois de salva, e o OBJ não copia imagem embutida:
+            # os materiais passam a usar a cópia salva, aberta do arquivo.
+            if img.packed_file:
+                externa = bpy.data.images.load(img.filepath_raw)
+                externa.colorspace_settings.name = img.colorspace_settings.name
+                trocar_imagem(malhas, img, externa)
             avisar(f"textura {img.name} salva fora do .blend para exportar")
+
+
+def trocar_imagem(malhas, antiga, nova):
+    for o in malhas:
+        for slot in o.material_slots:
+            if slot.material and slot.material.use_nodes:
+                for no in slot.material.node_tree.nodes:
+                    if no.bl_idname == "ShaderNodeTexImage" and no.image == antiga:
+                        no.image = nova
 
 
 def limitar_texturas(malhas, maximo, pasta):
