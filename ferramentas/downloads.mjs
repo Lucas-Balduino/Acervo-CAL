@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ARQUIVO_OBRAS = join(RAIZ, "data/obras.json");
 const SCRIPT_BLENDER = join(RAIZ, "ferramentas/exportar-downloads.py");
-const SITE = "https://lucas-balduino.github.io/Acervo-CAL/";
+const SITE = "https://museuvirtualcal.vercel.app/";
 const ANO = 2026; // ano de publicação dos modelos, usado no "como citar"
 // Malha com até --faces-leve faces (ex.: obras do ExScan, só com o modelo do site) sai numa só qualidade, "unica".
 const NIVEIS = { alta: "Alta resolução", leve: "Leve", unica: "Única" };

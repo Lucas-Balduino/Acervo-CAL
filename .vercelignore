@@ -1,0 +1,5 @@
+# Arquivos do repositório que não fazem parte do site (a Vercel não publica).
+.claude
+ferramentas
+CLAUDE.md
+ANALISE.md

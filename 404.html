@@ -3,9 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O site mudou para museuvirtualcal.vercel.app: quem abre o endereço antigo (GitHub Pages) vai para
+       a mesma página lá. -->
+  <script>
+    if (location.hostname === "lucas-balduino.github.io") {
+      location.replace("https://museuvirtualcal.vercel.app" + location.pathname.replace(/^\/Acervo-CAL/, "") +
+        location.search + location.hash);
+    }
+  </script>
   <title>Página não encontrada · Gêmeos Digitais CAL</title>
   <meta name="robots" content="noindex">
-  <!-- Página 404: o servidor (GitHub Pages) mostra este arquivo em qualquer endereço que não existe,
+  <!-- Página 404: o servidor (Vercel; antes, o GitHub Pages) mostra este arquivo em qualquer endereço que não existe,
        inclusive dentro de pastas (obra/cal-9999.html). Para os caminhos relativos valerem, o script
        abaixo aponta a <base> para a raiz do site: a pasta antes de uma pasta conhecida do site
        (obra/, models/...) ou, se não houver, a pasta do endereço pedido. -->
