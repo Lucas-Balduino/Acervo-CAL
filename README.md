@@ -4,7 +4,7 @@ Site de visita em 3D a obras da Casa da Cultura da América Latina (UnB),
 produzido pelo projeto de extensão PJ772-2026. A ficha museológica (técnica,
 aquisição, registro) continua no [Acervo CAL](https://www.acervocal.unb.br/).
 
-No ar em: https://lucas-balduino.github.io/Acervo-CAL/
+No ar em: https://museuvirtualcal.vercel.app/
 
 O site é HTML, CSS e JavaScript, sem framework e sem etapa de build, para
 permanecer legível. Não abra o `index.html` direto do disco (`file://`): o
@@ -131,8 +131,13 @@ outro caminho com `BLENDER=...`) e do `gh` com login feito.
 
 ## Como publicar
 
-O GitHub Pages publica a branch `main`. Mudanças maiores entram por uma
-branch separada e só vão para a `main` depois de testadas localmente.
+A Vercel (projeto `museuvirtualcal`, ligado a este repositório) publica a branch `main` em
+https://museuvirtualcal.vercel.app/ a cada push, em cerca de 1 minuto. Cada branch enviada ao GitHub ganha
+um link de prévia próprio. Mudanças maiores entram por uma branch separada e só vão para a `main` depois
+de testadas. Arquivos fora do site (`.claude/`, `ferramentas/`) ficam de fora pelo `.vercelignore`.
+
+O endereço antigo (https://lucas-balduino.github.io/Acervo-CAL/) continua no GitHub Pages só para levar
+quem abre um link antigo à mesma página na Vercel (um script no `<head>` de cada página).
 
 ## Licença
 

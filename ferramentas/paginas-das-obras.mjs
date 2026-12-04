@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFile
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const ENDERECO_DO_SITE = "https://lucas-balduino.github.io/Acervo-CAL/";
+export const ENDERECO_DO_SITE = "https://museuvirtualcal.vercel.app/";
 const RAIZ = resolve(import.meta.dirname, "..");
 const PASTA = join(RAIZ, "obra");
 

@@ -21,7 +21,12 @@ Vigência: 15/05/2026 a 31/12/2026.
   4. museu virtual navegável — o principal diferencial do produto (aprovado, no ar desde 04/11/2026).
 - **Direitos:** o aviso "Direitos Reservados" das fichas vale para republicação das obras; publicar os
   modelos 3D neste site está liberado.
-- **Hospedagem:** hoje GitHub Pages (`main` → https://lucas-balduino.github.io/Acervo-CAL/). O objetivo é
+- **Hospedagem:** Vercel (projeto `museuvirtualcal`, time `lucas-aa50`; `main` → https://museuvirtualcal.vercel.app/,
+  a cada push; cada branch ganha um link de prévia). Mudou do GitHub Pages em 03/12/2026, pelo endereço mais
+  agradável (pedido do Lucas). O GitHub Pages continua no ar só para redirecionar: um script no `<head>` das
+  páginas (e do `obra.html`, que vai para as páginas das obras) leva `lucas-balduino.github.io/Acervo-CAL/...`
+  à mesma página na Vercel, com a obra e o `#` do museu. `.vercelignore` tira `.claude/` e `ferramentas/` do
+  site. Os downloads continuam no GitHub Releases (são só links). O objetivo é
   integrar ao acervocal.unb.br (WordPress + Tainacan, editado pelo museólogo da CAL), de preferência no
   servidor e domínio da UnB, mas o formato não está definido. Até lá, tratar como site à parte —
   e manter o site 100% estático e com caminhos relativos para que possa ser copiado para outro servidor.
@@ -46,7 +51,7 @@ Várias páginas estáticas que repetem o mesmo cabeçalho e rodapé (sem build,
 módulo JS dela; `js/data.js` e `js/cartoes.js` são compartilhados. Ao mudar o menu, mudar nas 5 páginas
 e no `404.html`.
 
-- **Página 404** (`404.html`, 27/11/2026): o GitHub Pages a mostra em qualquer endereço que não existe, inclusive
+- **Página 404** (`404.html`, 27/11/2026): a Vercel (e o GitHub Pages) a mostra em qualquer endereço que não existe, inclusive
   dentro de pastas (`obra/cal-9999.html`); um script no `<head>` aponta a `<base>` para a raiz do site (a pasta
   antes de `obra/`, `models/`... ou a do endereço pedido), para os caminhos relativos valerem. O
   `servidor.mjs` faz o mesmo no localhost. Repete o cabeçalho e o rodapé das outras páginas.
