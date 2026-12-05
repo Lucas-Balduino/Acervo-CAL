@@ -46,10 +46,20 @@ Vigência: 15/05/2026 a 31/12/2026.
 ## Estrutura do site
 
 Várias páginas estáticas que repetem o mesmo cabeçalho e rodapé (sem build, então sem includes):
-`index.html` (início), `obras.html` (grade com filtros), `obra.html` (visualizador + ficha),
-`museu.html` (sala 3D) e `sobre.html` (o processo em etapas). Cada página carrega só o CSS e o
+`index.html` (o museu 3D, com a abertura do projeto), `obras.html` (grade com filtros),
+`obra.html` (visualizador + ficha), `sobre.html` (o processo em etapas) e `inicio.html` (a página
+inicial anterior). Cada página carrega só o CSS e o
 módulo JS dela; `js/data.js` e `js/cartoes.js` são compartilhados. Ao mudar o menu, mudar nas 5 páginas
 e no `404.html`.
+
+- **Teste: museu como página inicial** (branch `teste/museu-inicio`, 05/12/2026, para o professor aprovar
+  ou não; não está na `main`): a raiz (`index.html`) é o museu. A tela de entrada virou uma abertura no
+  estilo do Magical Reflections: "Gêmeos Digitais" em letras grandes sobre a foto do museu enquanto as
+  salas carregam, depois sobre a própria sala; "Entrar no museu", "Sobre o projeto" (um `<dialog>` com os
+  textos da página inicial anterior e do rodapé) e "Ver as obras em lista" (`css/abertura.css`,
+  `js/abertura.js`). Menu: Museu virtual (`./`), Obras, Sobre o processo, Acervo CAL. `museu.html` só
+  redireciona para `./` com a obra (`#cal-0607`) e o `?versao`; os links do site apontam para `./#<id>`.
+  A página inicial anterior ficou em `inicio.html` (link no painel "Sobre o projeto").
 
 - **Página 404** (`404.html`, 27/11/2026): a Vercel (e o GitHub Pages) a mostra em qualquer endereço que não existe, inclusive
   dentro de pastas (`obra/cal-9999.html`); um script no `<head>` aponta a `<base>` para a raiz do site (a pasta

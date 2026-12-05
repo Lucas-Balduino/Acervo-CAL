@@ -5,8 +5,9 @@
   (marca e carregamento, depois o convite), modo de visita sem o cabeçalho do
   site (com o X que fecha a obra ou sai), ajuda, nome da obra sob o mouse, ficha da obra
   examinada, o percurso anterior/próxima e o nome da sala onde o visitante está.
-  O endereço acompanha a obra examinada (museu.html#cal-0607): aberto assim, o museu entra
-  direto nessa obra.
+  O endereço acompanha a obra examinada (./#cal-0607): aberto assim, o museu entra
+  direto nessa obra. O museu é a página inicial (index.html); museu.html só redireciona para ela.
+  A abertura com o nome do projeto e o painel "Sobre o projeto" ficam em abertura.js.
 */
 
 import * as THREE from "three";
@@ -120,7 +121,7 @@ renderer.setAnimationLoop(() => {
   contorno.desenhar(sala.cena, camera, dt);
 });
 
-/* ----- Endereço por obra (museu.html#cal-0607) ----- */
+/* ----- Endereço por obra (./#cal-0607) ----- */
 
 let jaEntrou = false;
 let destino = -1; // obra pedida no endereço, examinada ao entrar

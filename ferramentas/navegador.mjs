@@ -145,7 +145,7 @@ try {
 
     // Museu: as salas crescem com cada obra; confere que tudo carrega, entra e fotografa a vista da
     // entrada e a obra nova na sala dela (examina e volta: o visitante fica de frente para a obra).
-    ({ pagina, erros } = await abrir("/museu.html", 1366, 820));
+    ({ pagina, erros } = await abrir("/", 1366, 820));
     await pagina.waitForFunction(() => !document.getElementById("botao-entrar")?.disabled, { timeout: 300000 });
     // A entrada libera com as obras da chegada; as fotos esperam todas.
     await pagina.evaluate(() => window.museu.sala.carregamento);

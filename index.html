@@ -11,37 +11,50 @@
         location.search + location.hash);
     }
   </script>
-  <title>Gêmeos Digitais CAL</title>
-  <meta name="description" content="Visita em 3D a obras do acervo da Casa da Cultura da América Latina (UnB).">
+  <title>Gêmeos Digitais CAL · Museu virtual</title>
+  <meta name="description" content="Um museu virtual, com uma sala para cada coleção, para visitar as obras da CAL em 3D e examiná-las de perto.">
   <!-- Prévia em links compartilhados (endereço completo: trocar se o site mudar de servidor). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gêmeos Digitais CAL">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://museuvirtualcal.vercel.app/">
-  <meta property="og:title" content="Gêmeos Digitais CAL">
-  <meta property="og:description" content="Visita em 3D a obras do acervo da Casa da Cultura da América Latina (UnB).">
-  <meta property="og:image" content="https://museuvirtualcal.vercel.app/models/cal-0607/previa.jpg">
+  <meta property="og:title" content="Gêmeos Digitais CAL · Museu virtual">
+  <meta property="og:description" content="Um museu virtual, com uma sala para cada coleção, para visitar as obras da CAL em 3D e examiná-las de perto.">
+  <meta property="og:image" content="https://museuvirtualcal.vercel.app/img/previa-museu.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Moringa com dois bicos (CAL.0607), modelo 3D">
+  <meta property="og:image:alt" content="Primeira sala do museu virtual, com paredes terracota e obras em pedestais">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2a2421">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d5c86'/%3E%3Cg fill='none' stroke='%23fff'%3E%3Crect x='4' y='10' width='24' height='12' stroke-width='2'/%3E%3Cpath d='M16 10v12' stroke-width='1.8'/%3E%3Cpath d='M4 11.5A15 15 0 0 0 28 11.5' stroke-width='1.8'/%3E%3C/g%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/galeria.css">
-  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/museu.css">
+  <link rel="stylesheet" href="css/abertura.css">
+  <!-- A foto do museu aparece na abertura enquanto as salas carregam. -->
+  <link rel="preload" as="image" href="img/museu-convite-1200.webp"
+    imagesrcset="img/museu-convite-1200.webp 1200w, img/museu-convite.webp 2400w" imagesizes="100vw">
 
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <!-- three.js (https://threejs.org) — motor 3D da sala; vem do CDN jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <noscript><style>.museu-carga { display: none; }</style></noscript>
 </head>
-<body>
+<body class="pagina-larga pagina-museu pagina-abertura">
   <!-- Marca UnB | CAL redesenhada em vetor (símbolo da UnB + "UnB" em Roboto Black e "CAL" em Roboto
-       Light, convertidos em curvas: não depende da fonte carregar). Usada no cabeçalho e no rodapé;
+       Light, convertidos em curvas: não depende da fonte carregar). Usada no cabeçalho e no canto da visita;
        a cor vem do CSS (currentColor). -->
   <svg class="definicoes-svg" aria-hidden="true" focusable="false">
     <symbol id="marca-unb-cal" viewBox="-4 -4 640 108">
@@ -58,7 +71,7 @@
     </symbol>
   </svg>
 
-  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-conteudo" href="obras.html">Pular o 3D e ver a lista de obras</a>
 
   <header class="cabecalho">
     <a class="marca" href="./">
@@ -67,120 +80,149 @@
     </a>
     <button type="button" class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu" aria-label="Principal">
-      <a href="./" aria-current="page">Início</a>
+      <a href="./" aria-current="page">Museu virtual</a>
       <a href="obras.html">Obras</a>
-      <a href="museu.html">Museu virtual</a>
       <a href="sobre.html">Sobre o processo</a>
       <a class="menu-externo" href="https://www.acervocal.unb.br/" target="_blank" rel="noopener noreferrer">Acervo CAL ↗</a>
     </nav>
   </header>
 
-  <main id="conteudo">
-    <noscript><p class="aviso-sem-js">Este site precisa de JavaScript para mostrar as obras em 3D. Ative o JavaScript no navegador e recarregue a página.</p></noscript>
-    <section class="hero">
-      <div class="recipiente">
-        <div class="hero-texto">
-          <p class="sobretitulo">Universidade de Brasília · Casa da Cultura da América Latina</p>
-          <h1>Gêmeos Digitais CAL</h1>
-          <p class="hero-chamada">
-            Obras do acervo da CAL escaneadas em 3D para visitar de qualquer lugar:
-            gire, aproxime e observe cada detalhe da peça.
-          </p>
-          <div class="acoes">
-            <a class="botao botao-primario" href="obras.html">Explorar as obras</a>
-            <a class="botao" href="sobre.html">Como fazemos</a>
-          </div>
-          <div class="progresso">
-            <p><strong id="contagem-obras">–</strong> obras digitalizadas em 3D</p>
-          </div>
-        </div>
+  <main class="museu">
+    <div id="museu-palco" class="museu-palco">
+      <div class="museu-vinheta" aria-hidden="true"></div>
+      <svg class="museu-marca" viewBox="-4 -4 640 108" role="img" aria-label="UnB | Casa da Cultura da América Latina"><use href="#marca-unb-cal"/></svg>
 
-        <div class="hero-modelo">
-          <model-viewer
-            id="destaque"
-            auto-rotate
-            auto-rotate-delay="0"
-            rotation-per-second="18deg"
-            camera-controls
-            disable-zoom
-            disable-pan
-            touch-action="pan-y"
-            interaction-prompt="none"
-            shadow-intensity="0.6"
-            environment-image="neutral"
-            max-camera-orbit="auto auto 250%"
-          ></model-viewer>
-          <a id="destaque-legenda" class="hero-legenda" href="obras.html">
-            <strong></strong>
-            <span></span>
-          </a>
+      <div class="museu-topo">
+        <button type="button" id="botao-ajuda" class="botao-vidro" aria-expanded="false" aria-controls="museu-ajuda">Como navegar</button>
+        <button type="button" id="botao-sair" class="botao-vidro museu-sair" aria-label="Sair do museu" title="Sair do museu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div id="museu-ajuda" class="museu-ajuda" hidden>
+          <div class="museu-ajuda-topo">
+            <p>Como navegar</p>
+            <button type="button" id="botao-fechar-ajuda" class="museu-ajuda-fechar" aria-label="Fechar as instruções" title="Fechar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <ul>
+            <li class="so-mouse"><strong>Arraste</strong> para olhar em volta</li>
+            <li class="so-mouse"><strong>Clique no chão</strong> para andar até lá</li>
+            <li class="so-mouse"><strong>Clique numa obra</strong> para examiná-la de perto</li>
+            <li class="so-mouse"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou setas para caminhar</li>
+            <li class="so-mouse"><kbd>Esc</kbd> fecha a obra e volta a andar</li>
+            <li class="so-toque"><strong>Arraste</strong> para olhar em volta</li>
+            <li class="so-toque"><strong>Toque no chão</strong> para andar até lá</li>
+            <li class="so-toque"><strong>Toque numa obra</strong> para examiná-la de perto</li>
+            <li>Ou use <strong>Próxima obra</strong> para seguir o percurso</li>
+            <li><strong>×</strong> no canto fecha a obra ou sai do museu</li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <section class="secao">
-      <div class="recipiente">
-        <div class="secao-topo">
-          <h2>Obras mais recentes</h2>
-          <a class="link-seta" href="obras.html">Ver todas →</a>
+      <div id="museu-rotulo" class="museu-rotulo" hidden></div>
+
+      <section id="museu-ficha" class="museu-ficha" aria-live="polite" hidden>
+        <p class="museu-ficha-registro"></p>
+        <h2></h2>
+        <p class="museu-ficha-procedencia"></p>
+        <p class="museu-ficha-medidas"></p>
+        <p class="museu-ficha-resumo"></p>
+        <p class="museu-ficha-dica so-mouse">Arraste para girar · role para aproximar · duplo clique centraliza</p>
+        <p class="museu-ficha-dica so-toque">Arraste para girar · pince para aproximar</p>
+        <div class="museu-ficha-acoes">
+          <a class="botao-vidro museu-ficha-link" href="obras.html">Ver ficha completa</a>
+          <button type="button" id="botao-voltar-museu" class="botao-vidro">← Voltar ao museu</button>
         </div>
-        <div id="grade-inicio" class="grade"></div>
-      </div>
-    </section>
+      </section>
 
-    <section class="convite-museu">
-      <!-- Foto do próprio museu virtual (a sala da coleção Inicial), sem a interface. -->
-      <img class="convite-museu-imagem" src="img/museu-convite-1200.webp"
+      <nav class="museu-percurso" aria-label="Percurso pelas obras">
+        <button type="button" id="botao-anterior">← Anterior</button>
+        <p id="museu-contador" aria-live="polite"></p>
+        <button type="button" id="botao-proxima">Próxima obra →</button>
+      </nav>
+    </div>
+
+    <!-- Abertura (a página inicial é o museu): o nome do projeto em letras grandes sobre a foto do
+         museu enquanto as salas carregam; com as obras prontas, a foto se desfaz e a sala de verdade
+         aparece por trás, e o botão libera a entrada. "Sobre o projeto" abre o painel com o projeto. -->
+    <div id="museu-entrada" class="museu-entrada abertura">
+      <img class="abertura-foto" src="img/museu-convite-1200.webp"
         srcset="img/museu-convite-1200.webp 1200w, img/museu-convite.webp 2400w" sizes="100vw"
-        width="2400" height="1000" alt="Sala do museu virtual: paredes terracota, piso de taco e obras em pedestais iluminadas por spots" loading="lazy">
-      <div class="recipiente">
-        <div class="convite-museu-texto">
-          <p class="sobretitulo">Novo</p>
-          <h2>Museu virtual</h2>
-          <p>Caminhe por salas inspiradas nas exposições da CAL, uma para cada coleção, e examine cada obra de perto — no computador ou no celular.</p>
-          <a class="botao botao-primario" href="museu.html">Entrar no museu</a>
+        width="2400" height="1000" alt="" fetchpriority="high">
+      <div class="museu-entrada-caixa abertura-caixa">
+        <p class="abertura-sobretitulo">Museu virtual</p>
+        <h1 class="abertura-titulo"><span>Gêmeos</span> <span>Digitais</span></h1>
+        <p class="abertura-chamada">
+          Obras do acervo da Casa da Cultura da América Latina (UnB) escaneadas em 3D.
+          Caminhe pelas salas, uma para cada coleção, e examine cada peça de perto.
+        </p>
+        <!-- Sem JavaScript: o aviso fica na abertura, no lugar do botão. -->
+        <noscript><p class="aviso-sem-js">Este site precisa de JavaScript para mostrar as obras em 3D. Ative o JavaScript no navegador e recarregue a página.</p></noscript>
+        <!-- Com o endereço de uma obra (#cal-0607): diz para qual obra a visita vai. -->
+        <p id="museu-destino" class="museu-destino" hidden></p>
+        <button type="button" id="botao-entrar" class="botao-entrar" disabled>Entrar no museu</button>
+        <div class="museu-carga">
+          <div>
+            <div class="museu-carga-barra"><span id="museu-barra"></span></div>
+            <p id="museu-estado" role="status">Preparando as salas</p>
+          </div>
         </div>
+        <p class="abertura-links">
+          <button type="button" id="botao-projeto" class="abertura-link" aria-haspopup="dialog" aria-controls="abertura-projeto">Sobre o projeto</button>
+          <a class="abertura-link" href="obras.html">Ver as obras em lista</a>
+        </p>
       </div>
-    </section>
-
-    <section class="secao">
-      <div class="recipiente projeto">
-        <div>
-          <p class="sobretitulo">O projeto</p>
-          <h2>Preservar e abrir o acervo</h2>
-          <p>
-            A CAL reúne cerca de 3.000 obras de arte e cultura latino-americana. Este projeto de
-            extensão da UnB digitaliza parte desse acervo em Gêmeos Digitais — réplicas 3D de alta
-            fidelidade — para preservação e para que qualquer pessoa possa visitá-las pela internet.
-          </p>
-          <p>
-            As fichas técnicas e o registro museológico de cada peça continuam no
-            <a href="https://www.acervocal.unb.br/" target="_blank" rel="noopener noreferrer">Acervo CAL</a>.
-          </p>
-          <a class="link-seta" href="sobre.html">Conheça o processo →</a>
-        </div>
-        <ol class="etapas">
-          <li><strong>Escaneamento</strong><span>A peça é capturada com um scanner 3D portátil, na própria CAL.</span></li>
-          <li><strong>Tratamento</strong><span>A malha é limpa, os buracos preenchidos e a textura ajustada.</span></li>
-          <li><strong>Publicação</strong><span>O modelo é otimizado para a web e entra neste site.</span></li>
-        </ol>
-      </div>
-    </section>
+      <p class="abertura-pe">
+        <span><strong data-contagem-obras>–</strong> obras do acervo em 3D</span>
+        <span>Projeto de extensão PJ772-2026 · Laboratório Protip (IdA/UnB)</span>
+      </p>
+    </div>
   </main>
 
-  <footer class="rodape">
-    <div class="recipiente">
-      <svg class="rodape-marca" viewBox="-4 -4 640 108" role="img" aria-label="UnB | Casa da Cultura da América Latina"><use href="#marca-unb-cal"/></svg>
-      <div class="rodape-texto">
-        <p>Projeto de extensão PJ772-2026 · Laboratório Protip (IdA/UnB) · Casa da Cultura da América Latina</p>
-        <p>Orientação: Prof. Miguel Eduardo Gutierrez Paredes · Equipe: Lucas Balduino, Luara Piccinin e Vinicius Deleon</p>
-        <p>Modelos 3D sob a licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> · Código aberto (MIT) no <a href="https://github.com/Lucas-Balduino/Acervo-CAL" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  <!-- Painel "Sobre o projeto": o que é, como fazemos e quem faz (textos que já estavam na página
+       inicial anterior e no rodapé). -->
+  <dialog id="abertura-projeto" class="abertura-projeto" aria-labelledby="abertura-projeto-titulo">
+    <div class="abertura-projeto-conteudo">
+      <div class="abertura-projeto-topo">
+        <p class="abertura-projeto-rotulo">O projeto</p>
+        <button type="button" class="abertura-projeto-fechar" aria-label="Fechar" title="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
-      <p><a href="https://www.acervocal.unb.br/" target="_blank" rel="noopener noreferrer">Fichas técnicas no Acervo CAL ↗</a></p>
+      <h2 id="abertura-projeto-titulo">Preservar e abrir o acervo</h2>
+      <p>
+        A CAL reúne cerca de 3.000 obras de arte e cultura latino-americana. Este projeto de
+        extensão da UnB digitaliza parte desse acervo em Gêmeos Digitais — réplicas 3D de alta
+        fidelidade — para preservação e para que qualquer pessoa possa visitá-las pela internet.
+      </p>
+      <p class="abertura-projeto-numero"><strong data-contagem-obras>–</strong> obras digitalizadas em 3D</p>
+
+      <h3>Como fazemos</h3>
+      <ol class="abertura-projeto-etapas">
+        <li><strong>Escaneamento</strong><span>A peça é capturada com um scanner 3D portátil, na própria CAL.</span></li>
+        <li><strong>Tratamento</strong><span>A malha é limpa, os buracos preenchidos e a textura ajustada.</span></li>
+        <li><strong>Publicação</strong><span>O modelo é otimizado para a web e entra neste site.</span></li>
+      </ol>
+      <p><a class="abertura-projeto-seta" href="sobre.html">Conheça o processo em detalhe →</a></p>
+
+      <h3>Quem faz</h3>
+      <p>Projeto de extensão PJ772-2026 · Laboratório Protip (IdA/UnB) · Casa da Cultura da América Latina</p>
+      <p>Orientação: Prof. Miguel Eduardo Gutierrez Paredes<br>Equipe: Lucas Balduino, Luara Piccinin e Vinicius Deleon</p>
+
+      <ul class="abertura-projeto-links">
+        <li><a href="obras.html">Ver todas as obras</a></li>
+        <li><a href="https://www.acervocal.unb.br/" target="_blank" rel="noopener noreferrer">Fichas técnicas no Acervo CAL ↗</a></li>
+        <li><a href="inicio.html">Página inicial anterior</a></li>
+      </ul>
+      <p class="abertura-projeto-licenca">
+        Modelos 3D sob a licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
+        · Código aberto (MIT) no <a href="https://github.com/Lucas-Balduino/Acervo-CAL" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
     </div>
-  </footer>
+  </dialog>
 
   <script type="module" src="js/navegacao.js"></script>
-  <script type="module" src="js/inicio.js"></script>
+  <script type="module" src="js/abertura.js"></script>
+  <script type="module" src="js/museu.js"></script>
 </body>
 </html>

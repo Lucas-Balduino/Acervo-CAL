@@ -86,9 +86,9 @@ function preencherFicha(obra) {
     dados.append(dt, dd);
   }
 
-  // O museu abre direto examinando esta obra (museu.html#<id>).
+  // O museu (a página inicial) abre direto examinando esta obra (./#<id>).
   const museu = document.getElementById("ficha-museu");
-  museu.href = `museu.html#${encodeURIComponent(obra.id)}`;
+  museu.href = `./#${encodeURIComponent(obra.id)}`;
   museu.hidden = false;
 
   const acervo = document.getElementById("ficha-acervo");
