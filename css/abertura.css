@@ -80,16 +80,22 @@
   backdrop-filter: blur(2px);
 }
 
-.abertura-foto {
+/* Moldura do tamanho da abertura, que corta a foto ampliada (senão a abertura rola para os lados). */
+.abertura-fundo {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.abertura-foto {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   filter: brightness(0.5) saturate(0.95) blur(2px);
   animation: foto-aproxima 14s ease-out both;
   transition: opacity 1.8s ease;
-  pointer-events: none;
 }
 
 .museu-entrada.pronta .abertura-foto {
@@ -121,7 +127,8 @@
 
 .museu-entrada h1.abertura-titulo {
   margin: 0;
-  font-size: clamp(60px, 11.5vw, 164px);
+  /* Acompanha a largura e a altura da tela: numa janela baixa, o título não empurra o botão para fora. */
+  font-size: clamp(56px, min(11.5vw, 17vh), 164px);
   font-weight: 300;
   line-height: 0.9;
   letter-spacing: -0.035em;
@@ -249,6 +256,30 @@
     align-items: center;
     text-align: center;
     letter-spacing: 0.1em;
+  }
+}
+
+/* Janela baixa (notebook com a barra do navegador): menos espaço entre as partes, para tudo caber sem rolar. */
+@media (max-height: 700px) {
+  .museu-entrada.abertura {
+    padding-top: calc(var(--altura-cabecalho) + 8px);
+    padding-bottom: 14px;
+  }
+
+  .abertura-sobretitulo {
+    margin-bottom: 10px;
+  }
+
+  .museu-entrada .abertura-chamada {
+    margin: 18px auto 22px;
+  }
+
+  .abertura-links {
+    margin-top: 12px;
+  }
+
+  .abertura-pe {
+    margin-top: 14px;
   }
 }
 

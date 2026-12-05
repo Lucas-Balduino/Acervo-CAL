@@ -146,9 +146,13 @@
          museu enquanto as salas carregam; com as obras prontas, a foto se desfaz e a sala de verdade
          aparece por trás, e o botão libera a entrada. "Sobre o projeto" abre o painel com o projeto. -->
     <div id="museu-entrada" class="museu-entrada abertura">
-      <img class="abertura-foto" src="img/museu-convite-1200.webp"
-        srcset="img/museu-convite-1200.webp 1200w, img/museu-convite.webp 2400w" sizes="100vw"
-        width="2400" height="1000" alt="" fetchpriority="high">
+      <!-- A moldura corta a foto, que começa ampliada e se aproxima devagar: sem ela, a foto passava da
+           tela e a abertura rolava para os lados. -->
+      <div class="abertura-fundo" aria-hidden="true">
+        <img class="abertura-foto" src="img/museu-convite-1200.webp"
+          srcset="img/museu-convite-1200.webp 1200w, img/museu-convite.webp 2400w" sizes="100vw"
+          width="2400" height="1000" alt="" fetchpriority="high">
+      </div>
       <div class="museu-entrada-caixa abertura-caixa">
         <p class="abertura-sobretitulo">Museu virtual</p>
         <h1 class="abertura-titulo"><span>Gêmeos</span> <span>Digitais</span></h1>
