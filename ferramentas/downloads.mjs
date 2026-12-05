@@ -14,8 +14,9 @@
     node ferramentas/downloads.mjs <id> <arquivo-alta.blend> [--faces-leve 500000] [--textura-leve 4096]
       [--sem-igualar-cor] [--enviar]
 
-  Os .zip ficam em <pasta do .blend>/downloads/. O Blender é procurado em
-  "C:/Program Files/Blender Foundation" (a versão mais nova); outro caminho pode ser dado com BLENDER=...
+  Os .zip ficam em <pasta do .blend>/downloads/. O Blender é procurado no menu Iniciar do usuário (onde está o
+  5.3, que abre os .blend da fotogrametria) e em "C:/Program Files/Blender Foundation" (a versão mais nova);
+  outro caminho pode ser dado com BLENDER=...
   Para publicar o release (os links do site passam a funcionar para todos):
     gh release edit modelos-<id> --draft=false
 */
@@ -193,6 +194,9 @@ if (isDraft) {
 
 function acharBlender() {
   if (process.env.BLENDER) return process.env.BLENDER;
+  // O Blender 5.3 foi instalado na pasta do menu Iniciar; os .blend salvos nele não abrem no 4.3.
+  const menuIniciar = join(process.env.APPDATA ?? "", "Microsoft/Windows/Start Menu/Programs/Blender/blender.exe");
+  if (process.env.APPDATA && existsSync(menuIniciar)) return menuIniciar;
   const base = "C:/Program Files/Blender Foundation";
   if (existsSync(base)) {
     const versoes = readdirSync(base)
