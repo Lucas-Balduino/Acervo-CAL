@@ -32,7 +32,6 @@ const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").
 const toque = window.matchMedia("(pointer: coarse)").matches;
 
 contarObras();
-mostrarMetodologia();
 ligarVisor([...document.querySelectorAll(".fotogrametria-foto, .bastidores figure")], document.getElementById("visor"));
 
 let cena = null;
@@ -227,26 +226,6 @@ async function contarObras() {
     document.getElementById("contagem-obras").textContent = obras.length;
   } catch {
     // Sem a lista de obras, a frase fica com o traço.
-  }
-}
-
-// Bloco de download da metodologia: se estiver visível, mostra o tamanho do PDF no botão.
-async function mostrarMetodologia() {
-  const bloco = document.getElementById("metodologia");
-  const link = document.getElementById("metodologia-link");
-  if (bloco.hidden) return; // o PDF ainda não foi adicionado
-  try {
-    const resposta = await fetch(link.href, { method: "HEAD" });
-    if (!resposta.ok) return;
-    const bytes = Number(resposta.headers.get("content-length"));
-    if (!bytes) return;
-    // Abaixo de 1 MB, em KB ("190 KB" diz mais que "0,2 MB").
-    const tamanho = bytes < 1e6
-      ? `${Math.round(bytes / 1e3)} KB`
-      : `${(bytes / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`;
-    link.textContent = `Baixar PDF (${tamanho})`;
-  } catch {
-    // Sem rede, o botão fica sem o tamanho.
   }
 }
 

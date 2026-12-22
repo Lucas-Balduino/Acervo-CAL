@@ -250,7 +250,7 @@ peça em pé (da rotação "crua", sem a do nó, para a final).
   Clicar numa foto abre o visor em tela inteira (`js/fotos.js`, um `<dialog>`), com legenda e setas/teclado/deslizar.
 - Download da metodologia: bloco `#metodologia` no fim da página, com o PDF em
   `docs/metodologia-gemeos-digitais-cal.pdf` (publicado em 22/12/2026, quando o Google Docs ficou sem trechos
-  [CONFIRMAR]). O botão mostra o tamanho sozinho (pedido `HEAD`; em KB abaixo de 1 MB). O PDF é exportado do
+  [CONFIRMAR]). O botão diz só "Baixar PDF", sem o tamanho (pedido do Lucas). O PDF é exportado do
   Google Docs (id na memória do projeto): se o documento mudar, exportar de novo e trocar o arquivo, conferindo
   antes que não voltou nenhum trecho [CONFIRMAR] ou [Colocar ...].
 - Sem WebGL, `sobre.js` não põe a classe `.com-3d` e as etapas viram uma lista comum.
