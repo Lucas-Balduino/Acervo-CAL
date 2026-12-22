@@ -239,7 +239,12 @@ async function mostrarMetodologia() {
     const resposta = await fetch(link.href, { method: "HEAD" });
     if (!resposta.ok) return;
     const bytes = Number(resposta.headers.get("content-length"));
-    if (bytes) link.textContent = `Baixar PDF (${(bytes / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB)`;
+    if (!bytes) return;
+    // Abaixo de 1 MB, em KB ("190 KB" diz mais que "0,2 MB").
+    const tamanho = bytes < 1e6
+      ? `${Math.round(bytes / 1e3)} KB`
+      : `${(bytes / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`;
+    link.textContent = `Baixar PDF (${tamanho})`;
   } catch {
     // Sem rede, o botão fica sem o tamanho.
   }

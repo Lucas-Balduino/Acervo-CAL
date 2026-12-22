@@ -78,11 +78,13 @@ createServer((req, res) => {
     }
     return;
   }
+  const conteudo = readFileSync(caminho);
   res.writeHead(200, {
     "Content-Type": TIPOS[extname(caminho).toLowerCase()] || "application/octet-stream",
+    "Content-Length": conteudo.length, // como a Vercel, também no HEAD (o botão do PDF da metodologia usa)
     "Cache-Control": "no-store",
   });
-  res.end(readFileSync(caminho));
+  res.end(req.method === "HEAD" ? undefined : conteudo);
 }).listen(PORTA, "127.0.0.1", () => {
   console.log(`Site em http://localhost:${PORTA}`);
 });

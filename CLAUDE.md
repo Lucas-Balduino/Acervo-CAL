@@ -17,7 +17,8 @@ Vigência: 15/05/2026 a 31/12/2026.
   1. visualizador 3D (pronto);
   2. galeria em grade com busca e filtros (aprovada pelo professor, no ar desde 04/11/2026);
   3. página "Sobre o processo": difusão do trabalho de extensão, interativa e visual, que torne o
-     processo (escaneamento → tratamento → web) palpável para o público leigo (no ar desde 04/11/2026; falta o PDF da metodologia);
+     processo (escaneamento → tratamento → web) palpável para o público leigo (no ar desde 04/11/2026; o PDF da
+     metodologia entrou em 22/12/2026);
   4. museu virtual navegável — o principal diferencial do produto (aprovado, no ar desde 04/11/2026).
 - **Direitos:** o aviso "Direitos Reservados" das fichas vale para republicação das obras; publicar os
   modelos 3D neste site está liberado.
@@ -247,9 +248,11 @@ peça em pé (da rotação "crua", sem a do nó, para a final).
 - `img/processo/` tem 5 fotos da equipe (enviadas pelo Lucas em 04/11/2026), da fase de testes com o scanner
   anterior (EinScan H) e um teste com celular; o texto da seção "Bastidores" diz isso.
   Clicar numa foto abre o visor em tela inteira (`js/fotos.js`, um `<dialog>`), com legenda e setas/teclado/deslizar.
-- Download da metodologia: bloco `#metodologia` no fim da página, escondido (`hidden`) até o PDF final entrar em
-  `docs/metodologia-gemeos-digitais-cal.pdf`. Ao adicionar o PDF, tirar o `hidden`; o botão mostra o tamanho sozinho.
-  Não publicar a versão com trechos [CONFIRMAR].
+- Download da metodologia: bloco `#metodologia` no fim da página, com o PDF em
+  `docs/metodologia-gemeos-digitais-cal.pdf` (publicado em 22/12/2026, quando o Google Docs ficou sem trechos
+  [CONFIRMAR]). O botão mostra o tamanho sozinho (pedido `HEAD`; em KB abaixo de 1 MB). O PDF é exportado do
+  Google Docs (id na memória do projeto): se o documento mudar, exportar de novo e trocar o arquivo, conferindo
+  antes que não voltou nenhum trecho [CONFIRMAR] ou [Colocar ...].
 - Sem WebGL, `sobre.js` não põe a classe `.com-3d` e as etapas viram uma lista comum.
 - **Outro caminho: fotogrametria** (pedido do Lucas, 15/11/2026): seção própria depois das 8 etapas, antes dos
   Bastidores. A fotogrametria foi usada quando o ExScan H1 não funcionava direito e no período sem scanner até
